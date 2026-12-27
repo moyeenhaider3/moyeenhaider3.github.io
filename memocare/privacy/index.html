@@ -180,7 +180,12 @@
           MemoCare is designed for adults, older adults, and adult family caregivers. It is not directed to children under the age of 13 (or the applicable age of digital consent in your jurisdiction), and we do not knowingly collect personal information from children. If you believe a child has provided personal data to MemoCare, please contact us so we can promptly delete it.
         </p>
 
-        <h2>10. Medical Disclaimer</h2>
+        <h2>10. Optional Third-Party AI Assistants (MCP)</h2>
+        <p>
+          Caregivers may optionally connect a third-party AI assistant (such as ChatGPT, Claude, Cursor, or Antigravity) to MemoCare via the Model Context Protocol (MCP). This feature is <strong>disabled by default</strong> until the patient explicitly enables <em>Allow Family AI Assistants</em> in <strong>Settings &rarr; Care Circle &amp; Family Sync</strong>. When enabled, only the Care Circle data permitted by the chosen token scope is shared with the user-chosen AI provider. Raw personal access tokens (<code>mc_pat_...</code>) are never stored—only SHA-256 hashes are saved in Firestore—and turning off the patient toggle immediately blocks all subsequent AI requests. Zero PHI is ever sent to <code>MemoCareAnalytics</code>.
+        </p>
+
+        <h2>11. Medical Disclaimer</h2>
         <p>
           MemoCare is a personal routine organization and family communication tool—not a medical device, healthcare provider, or emergency alert service. It does not provide medical advice, diagnosis, or treatment, and contains zero preset drug dosages. Always verify schedules against your physician's prescription.
         </p>

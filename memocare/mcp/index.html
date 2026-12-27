@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MemoCare AI Assistants (MCP) Setup Guide</title>
+  <style>
+    :root { --bg:#fbfaf7; --card:#fff; --text:#1f2933; --muted:#4a5568; --accent:#2f6f4e; --border:#e6e2d8; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; line-height: 1.6; }
+    main { max-width: 780px; margin: 0 auto; padding: 40px 20px 80px; }
+    h1 { font-size: 2rem; margin-bottom: 8px; }
+    h2 { margin-top: 32px; font-size: 1.25rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin: 16px 0; }
+    pre { background: #1e293b; color: #f8fafc; padding: 14px; border-radius: 10px; overflow-x: auto; font-size: 0.88rem; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .badge { display: inline-block; background: #e6f4ec; color: var(--accent); font-weight: 600; font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">MCP Compatible · Free Hosting Path</span>
+    <h1>Connect MemoCare to Any AI Assistant</h1>
+    <p style="color:var(--muted)">
+      Use MemoCare's Model Context Protocol (MCP) server with <strong>ChatGPT, Claude, Cursor, Antigravity,</strong> or any custom MCP client to check today's status, diagnose skip patterns, build chained routines, send warm family notes, and prepare doctor summaries.
+    </p>
+
+    <div class="card">
+      <h2>Step 1 — Patient &amp; Caregiver Access Rules</h2>
+      <p>
+        <strong>Patients using MemoCare on their own</strong> can open <strong>Settings &rarr; Care Circle &rarr; My AI Assistants (MCP)</strong> to connect their own AI assistant directly — independent of the family switch.
+      </p>
+      <p>
+        <strong>Family caregivers</strong> require the patient to opt in via <strong>Settings &rarr; Care Circle &rarr; Allow Family AI Assistants</strong> (off by default; instant kill switch). When a caregiver is connected, the patient's AI assistant is <strong>read-only for routine edits by default</strong> (still able to check schedules and log doses done/skipped) unless the caregiver enables <strong>Allow Patient to Edit Routines via AI</strong>.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Step 2 — Create a Connection in the App</h2>
+      <p>Open <strong>MemoCare (Caregiver Mode) → Log &amp; More → AI Assistants (MCP) → Connect an AI Assistant</strong>, choose your AI app, pick a permission preset (<code>Read Only</code>, <code>Care &amp; Check-Ins</code>, or <code>Full Remote Care</code>), and copy your snippet or key.</p>
+    </div>
+
+    <div class="card">
+      <h2>Option A — Claude Desktop / Cursor / Antigravity (JSON)</h2>
+      <pre><code>{
+  "mcpServers": {
+    "memocare": {
+      "url": "https://memocare-mcp.work-moyeen.workers.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer mc_pat_YOUR_TOKEN_HERE"
+      }
+    }
+  }
+}</code></pre>
+    </div>
+
+    <div class="card">
+      <h2>Option B — ChatGPT / Claude Web / Remote Connectors</h2>
+      <p>Paste the remote MCP server URL: <code>https://memocare-mcp.work-moyeen.workers.dev/mcp</code></p>
+      <p>Use OAuth 2.1 + PKCE when configured, or pass your Personal Access Token in the <code>Authorization: Bearer mc_pat_...</code> header.</p>
+    </div>
+
+    <div class="card">
+      <h2>Safety &amp; Privacy Guarantees</h2>
+      <ul>
+        <li><strong>SHA-256 hashed tokens:</strong> Raw keys are shown once and never stored in Firestore.</li>
+        <li><strong>Honest offline warnings:</strong> If your loved one's phone has not synced for 6+ hours, every response flags it explicitly.</li>
+        <li><strong>2-step confirmation:</strong> Creating, editing, or pausing reminders requires proposing a diff/timeline and explicitly confirming.</li>
+        <li><strong>Audit trail:</strong> Recent AI actions appear in both the caregiver hub and patient settings.</li>
+      </ul>
+      <p><a href="../privacy/">Read our Privacy Policy</a></p>
+    </div>
+  </main>
+</body>
+</html>
